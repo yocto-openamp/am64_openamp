@@ -61,6 +61,10 @@ Fetched layers: `poky`, `meta-phytec`, `meta-ampliphy`, `meta-ti`, `meta-arm`, `
 
 This creates `yocto-workdir/build/conf/{local.conf,bblayers.conf}`.
 
+Both files are tracked in git (the rest of `yocto-workdir` is ignored). `local.conf` contains project additions,
+e.g. `ti-rpmsg-char-examples` for the OpenAMP test. If `tools/init` overwrites them, restore them with
+`git checkout yocto-workdir/build/conf/`.
+
 ## Check
 
 ```bash
