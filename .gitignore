@@ -1,8 +1,3 @@
 downloads/phyCORE-AM64x.zip
-yocto-workdir/*
-!yocto-workdir/build/
-yocto-workdir/build/*
-!yocto-workdir/build/conf/
-yocto-workdir/build/conf/*
-!yocto-workdir/build/conf/local.conf
-!yocto-workdir/build/conf/bblayers.conf
+# Created by repo, see README_yocto_20_prepare_build_environment.md
+yocto-workdir/

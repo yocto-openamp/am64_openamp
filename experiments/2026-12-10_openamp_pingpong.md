@@ -54,6 +54,10 @@ The kernel's own ping-pong sample (`rpmsg_client_sample`, `CONFIG_SAMPLE_RPMSG_C
 
 ## Changes
 
+> Superseded on 2026-12-19: `ti-rpmsg-char-examples` moved to `meta-productxy`
+> (`recipes-images/images/phytec-headless-image.bbappend`), and `local.conf`/`bblayers.conf` are no longer tracked.
+> See [README_yocto_20_prepare_build_environment.md](../README_yocto_20_prepare_build_environment.md).
+
 1. Added to `yocto-workdir/build/conf/local.conf`:
 
    ```

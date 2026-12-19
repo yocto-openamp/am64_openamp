@@ -24,10 +24,7 @@ The image already contains `phyLinux`, `repo` and `kas`. Nothing needs to be ins
 
 ## Host prerequisites
 
-* Docker, with the user in the `docker` group.
-* Git identity in `~/.gitconfig` (`repo` needs it):
-  `git config --global user.name ...` and `git config --global user.email ...`
-* About 100 GB of free disk space for one image build.
+See [README_yocto_20_prepare_build_environment.md](README_yocto_20_prepare_build_environment.md).
 
 ## run-container.sh
 
@@ -46,30 +43,8 @@ The image already contains `phyLinux`, `repo` and `kas`. Nothing needs to be ins
 
 ## Fetch the BSP
 
-```bash
-./run-container.sh phyLinux init --no-init -p am64x -r BSP-Yocto-Ampliphy-AM64x-PD25.2.0
-```
-
-Fetched layers: `poky`, `meta-phytec`, `meta-ampliphy`, `meta-ti`, `meta-arm`, `meta-openembedded`,
-`meta-rauc`, `meta-security`, `meta-virtualization`, `meta-linux-mainline`.
-
-`--no-init` skips the interactive machine and distro menu. Initialize the build directory non-interactively:
-
-```bash
-./run-container.sh env MACHINE=phyboard-electra-am64xx-2 DISTRO=ampliphy ./tools/init
-```
-
-This creates `yocto-workdir/build/conf/{local.conf,bblayers.conf}`.
-
-Both files are tracked in git (the rest of `yocto-workdir` is ignored). `local.conf` contains project additions,
-e.g. `ti-rpmsg-char-examples` for the OpenAMP test. If `tools/init` overwrites them, restore them with
-`git checkout yocto-workdir/build/conf/`.
-
-## Check
-
-```bash
-./run-container.sh bash -c '. sources/poky/oe-init-build-env >/dev/null && bitbake-layers show-layers && bitbake --version'
-```
+See [README_yocto_20_prepare_build_environment.md](README_yocto_20_prepare_build_environment.md):
+`repo init` with our manifest, `repo sync`, `tools/init`.
 
 ## Build
 
