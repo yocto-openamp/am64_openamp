@@ -8,7 +8,7 @@ Copy the key to allow login as `app` without password.
 
 ```bash
 cd ~/work_beampilot/am64-openamp
-cat ~/.ssh/id_rsa.pub >> yocto-workdir/sources/meta-productxy/recipes-core/app-user/files/authorized_keys
+grep APP_AUTHORIZED_KEYS yocto-workdir/build/conf/local.conf || echo "APP_AUTHORIZED_KEYS = \"$(cat ~/.ssh/id_rsa.pub)\"" >> yocto-workdir/build/conf/local.conf
 ```
 
 ```bash

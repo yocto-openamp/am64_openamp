@@ -43,12 +43,14 @@ It is PHYTEC's RAUC layout (`meta-phytec/files/partup/layout-rauc-k3.yaml`) with
 ### ssh key
 
 * Private key `id_rsa`: stays on the PC in `~/.ssh/`. Never add it to a repo or to the image.
-* Public key `id_rsa.pub`: add it to `recipes-core/app-user/files/authorized_keys`, one line per key.
-  Without a key, the build prints a warning and ssh login as `app` is not possible.
+* Public key `id_rsa.pub`: set it in `yocto-workdir/build/conf/local.conf`, which is not tracked in git.
+  Separate several keys with `;`. Without a key, the build prints a warning and ssh login as `app` is not possible.
 
 ```bash
-cat ~/.ssh/id_rsa.pub >> yocto-workdir/sources/meta-productxy/recipes-core/app-user/files/authorized_keys
+echo "APP_AUTHORIZED_KEYS = \"$(cat ~/.ssh/id_rsa.pub)\"" >> yocto-workdir/build/conf/local.conf
 ```
+
+Repeat this after `build/conf/` was regenerated.
 
 The image stores the keys in `/etc/ssh/authorized_keys/app`, so login works even if `/home/app` is not mounted.
 Keys in `/home/app/.ssh/authorized_keys` are accepted too.
