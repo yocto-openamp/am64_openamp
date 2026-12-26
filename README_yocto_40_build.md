@@ -4,6 +4,13 @@ Preparation: [README_yocto_20_prepare_build_environment.md](README_yocto_20_prep
 
 ## Build the image
 
+Copy the key to allow login as `app` without password.
+
+```bash
+cd ~/work_beampilot/am64-openamp
+cat ~/.ssh/id_rsa.pub >> yocto-workdir/sources/meta-productxy/recipes-core/app-user/files/authorized_keys
+```
+
 ```bash
 ./run-container.sh
 ```
@@ -17,9 +24,16 @@ source sources/oe-core/oe-init-build-env
 bitbake-layers show-layers | grep productxy
 bitbake-layers show-appends | grep -A1 phytec-headless-image
 
-time bitbake phytec-headless-image
+# MicroSD: installer
+time DISTRO=ampliphy bitbake phytec-headless-image
+
+# eMMC: initial flashing (.partup) and update (.raucb)
+time DISTRO=ampliphy-rauc bitbake phytec-headless-image phytec-headless-bundle
 ```
 
-The image is written to `yocto-workdir/build/deploy-ampliphy/images/phyboard-electra-am64xx-2/`.
+The images are written to `yocto-workdir/build/deploy-<distro>/images/phyboard-electra-am64xx-2/`.
+Next step: [README_yocto_50_deploy.md](README_yocto_50_deploy.md)
+
+The images are for a board with a **GP** chip, see [README_hardware_10_overview.md](README_hardware_10_overview.md).
 
 Do not edit, commit, switch branches or run `repo sync` in the layers while bitbake is running.
