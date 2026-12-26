@@ -115,3 +115,40 @@ ssh $BOARD sudo rauc status                  # after: booted from the other syst
 * The bundle also updates the bootloader. Going back to the previous system does not bring back the previous bootloader.
 
 ## For customers: USB Stick
+
+The image installs a RAUC bundle automatically when a USB stick is inserted (package `rauc-update-usb`).
+Like an update by ssh, it writes the system which is not running. `/home/app` is kept.
+
+### Prepare the USB stick (on the PC)
+
+* One partition, formatted with FAT32. exFAT and NTFS are not supported.
+* Exactly one `.raucb` file in the top folder. With several files, nothing is installed.
+
+```bash
+# Mount the stick first, for example using the file manager
+cp yocto-workdir/build/deploy-ampliphy-rauc/images/phyboard-electra-am64xx-2/phytec-headless-bundle-phyboard-electra-am64xx-2.raucb /media/$USER/<stick>/update.raucb
+sync
+```
+
+### Update (customer)
+
+1. Switch on the board and wait until it has started.
+2. Insert the USB stick into a USB type A socket.
+3. Wait until the update is finished. **There is no indication on the board yet**, only in the log, see below.
+4. **Remove the USB stick**, then switch the board off and on. The board does not restart by itself.
+   If the stick stays inserted, the update is installed again after every start.
+
+### Check (developer)
+
+```bash
+ssh $BOARD sudo journalctl -f -u "'update-usb@*'" -u rauc    # "Update successful."
+ssh $BOARD sudo rauc status
+```
+
+### TODO before delivery to customers
+
+* Sign with our own certificate: the bundle is signed with the public development certificate of PHYTEC,
+  so a stick with a bundle from anybody would be installed.
+* Set `RAUC_BUNDLE_VERSION`: with the default `r0`, older versions can be installed too.
+* Close the login as `root` without password and change the password of `app`.
+* Indicate progress and result, for example using a LED, and restart automatically.
