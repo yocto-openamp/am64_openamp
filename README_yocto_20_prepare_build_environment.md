@@ -38,7 +38,7 @@ mkdir -p yocto-workdir
 
 * `--repo-url`: use PHYTEC's fork of `repo`, the same one `phyLinux` uses.
 * `repo sync` clones all layers into `yocto-workdir/sources/`:
-  `poky`, `meta-openembedded`, `meta-arm`, `meta-ti`, `meta-rauc`, `meta-virtualization`, `meta-security`,
+  `oe-core` (with `bitbake`), `meta-yocto`, `meta-openembedded`, `meta-arm`, `meta-ti`, `meta-rauc`, `meta-virtualization`, `meta-security`,
   `meta-linux-mainline`, `meta-phytec`, `meta-ampliphy` and our layer `meta-productxy`.
 * `repo sync` also copies `sources/meta-phytec/scripts/init` to `tools/init`.
 
@@ -62,8 +62,8 @@ To regenerate the configuration, delete `yocto-workdir/build/conf/` first.
 ## Check
 
 ```bash
-./run-container.sh bash -c '. sources/poky/oe-init-build-env >/dev/null && bitbake-layers show-layers | grep productxy'
-./run-container.sh bash -c '. sources/poky/oe-init-build-env >/dev/null && bitbake-layers show-appends | grep -A1 phytec-headless-image'
+./run-container.sh bash -c '. sources/oe-core/oe-init-build-env >/dev/null && bitbake-layers show-layers | grep productxy'
+./run-container.sh bash -c '. sources/oe-core/oe-init-build-env >/dev/null && bitbake-layers show-appends | grep -A1 phytec-headless-image'
 ```
 
 ## Build
@@ -94,6 +94,20 @@ Other users get the change with `repo sync`.
 
 Do not commit or switch branches in a layer while bitbake is running.
 
+## Upgrade from PD25.2.0
+
+PD26.1.0 replaces `poky` by `oe-core`, `bitbake` and `meta-yocto`, and uses another build container.
+Do not reuse the old build directory. Start with an empty workspace, as described in "FAQ: Start from scratch".
+`downloads/` can be kept, `sstate-cache/` of PD25.2.0 is of no use.
+
+To keep the old workspace, select another directory (below `$HOME`) for the new one:
+
+```bash
+export YOCTO_WORKDIR=$HOME/yocto-workdir-pd26.1.0
+```
+
+If disk space is limited, add `INHERIT += "rm_work"` to `build/conf/local.conf`.
+
 ## FAQ: Start from scratch
 
 `yocto-workdir` can be deleted at any time and recreated with the steps above.
@@ -102,7 +116,7 @@ move them into the new `yocto-workdir/build/` before running `tools/init`.
 
 ## How the workspace was created
 
-SKIP THIS SECTION! This was done once.
+SKIP THIS SECTION! This was done once, with PD25.2.0.
 
 * The manifest repo was created from PHYTEC's `git://git.phytec.de/phy2octo`, branch `am64x`:
   `upstream/BSP-Yocto-Ampliphy-AM64x-PD25.2.0.xml` is an unchanged copy,

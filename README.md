@@ -6,8 +6,8 @@ Bringup of PHYTC-3P-KIT-AM64.
 
 | Line | Newest release | Yocto |Build container |
 | - | - | - | - |
-| PD25.2.y | PD25.2.1 | Scarthgap 5.0 (yours) | yocto-ubuntu-22.04:phy8 |
-| PD26.1.y | PD26.1.0 | Wrynose 6.0 | yocto-ubuntu-26.04:phy1 |
+| PD25.2.y | PD25.2.1 | Scarthgap 5.0 | yocto-ubuntu-22.04:phy8 |
+| PD26.1.y | PD26.1.0 | Wrynose 6.0 (used here) | yocto-ubuntu-26.04:phy1 |
 
 The goal is to have a slim development environment which allows to
 * run python apps on A53 cores

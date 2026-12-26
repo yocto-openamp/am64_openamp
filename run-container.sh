@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
-# Start the PHYTEC phyBUILDER container for BSP-Yocto-Ampliphy-AM64x-PD25.2.0
-# (Yocto 5.0 Scarthgap, build host Ubuntu 22.04).
+# Start the PHYTEC phyBUILDER container for BSP-Yocto-Ampliphy-AM64x-PD26.1.0
+# (Yocto 6.0 Wrynose, build host Ubuntu 26.04).
 #
 # Usage:
 #   ./run-container.sh                 # interactive shell in yocto-workdir
@@ -11,7 +11,7 @@
 # podman recipe, $HOME is mounted so git config, ssh keys and ~/.repoconfig work.
 set -euo pipefail
 
-IMAGE="${PHYBUILDER_IMAGE:-phybuilder/yocto-ubuntu-22.04@sha256:0068b2c7d20ec0fcaa58769143ff29484eb04851773687d7777a87bbc12e5100}"  # tag phy5, as named by build_container in the PD25.2.0 manifest
+IMAGE="${PHYBUILDER_IMAGE:-phybuilder/yocto-ubuntu-26.04@sha256:92076537c1ff5ec60a90306baaa0d28956c9904a812452f61ec8a935db146747}"  # tag phy1, as named by build_container in the PD26.1.0 manifest
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 WORKDIR="${YOCTO_WORKDIR:-$SCRIPT_DIR/yocto-workdir}"

@@ -11,7 +11,7 @@ The repos follow [torizon_openamp](https://github.com/yocto-openamp/torizon_open
 * https://github.com/yocto-openamp/am64_openamp_manifest
   (https://github.com/yocto-openamp/torizon_openamp_manifest)
   * The `repo` manifest: the bootstrap of the Yocto build
-  * `default.xml`: PHYTEC's `BSP-Yocto-Ampliphy-AM64x-PD25.2.0.xml` plus `meta-productxy`
+  * `default.xml`: PHYTEC's `BSP-Yocto-Ampliphy-AM64x-PD26.1.0.xml` plus `meta-productxy`
   * `upstream/`: unchanged copy of the PHYTEC manifest from `git://git.phytec.de/phy2octo`, branch `am64x`
   * Unlike torizon_openamp_manifest, this is not a clone of the whole vendor manifest repo:
     the PHYTEC release manifest includes no other files, so one file is enough.
@@ -36,7 +36,7 @@ am64_openamp                        this repo, documentation
 └── yocto-workdir/                  created by: repo init -u .../am64_openamp_manifest
     ├── .repo/manifests/            am64_openamp_manifest
     ├── sources/
-    │   ├── poky, meta-ti, ...      PHYTEC BSP PD25.2.0, pinned by the manifest
+    │   ├── oe-core, meta-ti, ...   PHYTEC BSP PD26.1.0, pinned by the manifest
     │   ├── meta-phytec
     │   ├── meta-ampliphy
     │   └── meta-productxy          am64_openamp_productxy, pinned by the manifest
