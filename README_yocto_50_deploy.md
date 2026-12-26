@@ -71,4 +71,47 @@ Reference: PHYTEC [boot switches](https://docs.phytec.com/projects/yocto-phycore
 
 ## During development: ssh
 
+Connect Ethernet to X6. Show the address on the serial console: `ip addr show end0`.
+
+```bash
+BOARD=app@192.168.3.11    # replace by the address of the board
+ssh $BOARD
+```
+
+Login as `app` requires the ssh key, see [README_yocto_10_partitions_user.md](README_yocto_10_partitions_user.md).
+
+### Application only
+
+`/home/app` is persistent, it survives a RAUC update.
+
+```bash
+rsync -av --delete my_app/ $BOARD:my_app/    # --delete: removes files on the board which are not on the PC
+ssh $BOARD python3 my_app/main.py
+```
+
+### Complete system: RAUC update
+
+Build the bundle, see [README_yocto_40_build.md](README_yocto_40_build.md). Then on the PC:
+
+```bash
+BUNDLE=yocto-workdir/build/deploy-ampliphy-rauc/images/phyboard-electra-am64xx-2/phytec-headless-bundle-phyboard-electra-am64xx-2.raucb
+
+ssh $BOARD sudo rauc status                  # before: booted from system0 or system1
+scp $BUNDLE $BOARD:update.raucb
+ssh $BOARD sudo rauc install /home/app/update.raucb
+ssh $BOARD rm update.raucb
+ssh $BOARD sudo reboot
+```
+
+RAUC writes the system which is not running, the reboot switches to it. Afterwards:
+
+```bash
+ssh-keygen -R ${BOARD#*@}                    # the other system has its own ssh host key
+ssh $BOARD sudo rauc status                  # after: booted from the other system
+```
+
+* Changes outside of `/home/app`, `/mnt/config` and `/mnt/artifacts` are lost, for example in `/etc`.
+* Back to the previous system: `sudo rauc status mark-active other`, then `sudo reboot`.
+* The bundle also updates the bootloader. Going back to the previous system does not bring back the previous bootloader.
+
 ## For customers: USB Stick

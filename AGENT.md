@@ -47,3 +47,9 @@ I like this structure so far and I do not mind if you reuse the structure.
 Phytec seems to be in favor of FreeRTOS.
 
 For the OpenAMP pingpong sample, there may be FreeRTOS, but Zephyr would be better.
+
+## Connections
+
+UART: Linux Console
+UART: M7 Console
+
