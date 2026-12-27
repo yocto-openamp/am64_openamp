@@ -2,18 +2,18 @@
 
 How https://github.com/yocto-openamp/demo_openamp is used on the phyBOARD-Electra AM64x.
 
-Use the branch `am64`. The branch `main` is for the Verdin i.MX8M Plus.
+The folder `demo_rpmsg_am64` is for this board. The other demos are for the Verdin i.MX8M Plus.
 On the PC, the repo is expected in `../demo_openamp`.
 
 **Instructions to build, deploy and run:**
-[app_emw/README.md](https://github.com/yocto-openamp/demo_openamp/blob/am64/app_emw/README.md)
+[demo_rpmsg_am64/README.md](https://github.com/yocto-openamp/demo_openamp/blob/main/demo_rpmsg_am64/README.md)
 
 ## Big picture
 
 | Part | Runs on | Built / prepared on | Location on the board |
 |---|---|---|---|
 | Zephyr application `demo_rpmsg.elf` | M4F | PC, in a container | `/home/app/firmware` |
-| Python application `app_emw` | A53, Linux | board, `git clone` and `uv` | `/home/app/demo_openamp` |
+| Python application `demo_rpmsg_am64` | A53, Linux | board, `git clone` and `uv` | `/home/app/demo_openamp` |
 
 Both locations are on the persistent partition: They survive a RAUC update.
 
@@ -26,7 +26,7 @@ Both locations are on the persistent partition: They survive a RAUC update.
 From the PC:
 
 ```bash
-ssh -t app@am64xx.local 'cd /home/app/demo_openamp/app_emw && ./run_2_start.sh'
+ssh -t app@am64xx.local 'cd /home/app/demo_openamp/demo_rpmsg_am64 && ./run_2_start.sh'
 ```
 
 ## Relation to the image
