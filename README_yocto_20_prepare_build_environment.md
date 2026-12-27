@@ -1,7 +1,7 @@
 # Yocto - Prepare build environment
 
 The Yocto workspace `yocto-workdir` is created by `repo` from our manifest
-[am64_openamp_manifest](https://github.com/yocto-openamp/am64_openamp_manifest).
+[default.xml](default.xml), which is part of this repo.
 See [README_yocto_00_repositories.md](README_yocto_00_repositories.md) for the repositories involved.
 
 All commands run in the PHYTEC build container. It already contains `repo`, `phyLinux` and `kas`,
@@ -56,12 +56,14 @@ cd am64_openamp
 ```bash
 mkdir -p yocto-workdir
 ./run-container.sh repo init \
-    -u https://github.com/yocto-openamp/am64_openamp_manifest.git -b main \
+    -u https://github.com/yocto-openamp/am64_openamp.git -b main \
     --repo-url=https://git.phytec.de/git/git-repo --repo-branch=stable
 ./run-container.sh repo sync
 ```
 
 * `--repo-url`: use PHYTEC's fork of `repo`, the same one `phyLinux` uses.
+* `repo` clones this repo a second time, into `yocto-workdir/.repo/manifests/`, and reads `default.xml` from there.
+  Never edit that copy: `repo` manages it.
 * `repo sync` clones all layers into `yocto-workdir/sources/`:
   `oe-core` (with `bitbake`), `meta-yocto`, `meta-openembedded`, `meta-arm`, `meta-ti`, `meta-rauc`, `meta-virtualization`, `meta-security`,
   `meta-linux-mainline`, `meta-phytec`, `meta-ampliphy` and our layer `meta-productxy`.
@@ -91,6 +93,26 @@ After the manifest changed (new BSP release or new `meta-productxy` revision):
 ```bash
 ./run-container.sh repo sync
 ```
+
+`repo` reads the manifest from GitHub: a change in `default.xml` has no effect until it is pushed.
+
+## Change the manifest
+
+New revision of `meta-productxy`: push `am64_openamp_productxy`, then set its commit as `revision` in
+[default.xml](default.xml), commit and push.
+
+New BSP release:
+
+1. Compare the old and the new PHYTEC release manifest and apply the changes to `default.xml`:
+
+   ```bash
+   git clone -b am64x git://git.phytec.de/phy2octo /tmp/phy2octo
+   diff /tmp/phy2octo/BSP-Yocto-Ampliphy-AM64x-PD26.1.0.xml /tmp/phy2octo/<new release>.xml
+   ```
+
+2. Update the links to PHYTEC in [README_yocto_00_repositories.md](README_yocto_00_repositories.md).
+3. Keep the `yocto-openamp` remote and the `am64_openamp_productxy` project.
+4. Update the image in [run-container.sh](run-container.sh) if `build_container` changed.
 
 ## FAQ: Start from scratch
 
