@@ -28,22 +28,13 @@ see [README_hardware_10_overview.md](README_hardware_10_overview.md).
 Build `phytec-headless-image` for both distros, see [README_yocto_40_build.md](README_yocto_40_build.md)
 and [README_yocto_10_partitions_user.md](README_yocto_10_partitions_user.md).
 
-Find the card with `lsblk` and replace `sdX`. **All data on this device will be erased!**
+Find the card with `lsblk` and replace `/dev/sda`. **All data on this device will be erased!**
 
 ```bash
-cd yocto-workdir/build
-IMAGE=images/phyboard-electra-am64xx-2/phytec-headless-image-phyboard-electra-am64xx-2.rootfs
-
-# Write the installer
-sudo umount /dev/sdX?*
-xzcat deploy-ampliphy/$IMAGE.wic.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
-sudo partprobe /dev/sdX
-
-# Copy the RAUC image onto the card
-sudo mount /dev/sdX2 /mnt
-sudo cp deploy-ampliphy-rauc/$IMAGE.partup /mnt/root/rauc.partup
-sudo umount /mnt
+sudo ./tools/run_20_create_sdcard.sh /dev/sda
 ```
+
+The script writes the installer (`.wic.xz`) and copies the RAUC image to `/root/rauc.partup` on the card.
 
 ### Flash the eMMC (on the board)
 
@@ -71,14 +62,16 @@ Reference: PHYTEC [boot switches](https://docs.phytec.com/projects/yocto-phycore
 
 ## During development: ssh
 
-Connect Ethernet to X6. Show the address on the serial console: `ip addr show end0`.
+Connect Ethernet to X6, in a network with a DHCP server. The board is reachable as `am64xx.local` (mDNS).
+If this does not work, show the address on the serial console: `ip addr show end0`.
 
 ```bash
-BOARD=app@192.168.3.11    # replace by the address of the board
+BOARD=app@am64xx.local
 ssh $BOARD
 ```
 
 Login as `app` requires the ssh key, see [README_yocto_10_partitions_user.md](README_yocto_10_partitions_user.md).
+The fingerprint of the board is fixed, see the same document.
 
 ### Application only
 
@@ -94,19 +87,12 @@ ssh $BOARD python3 my_app/main.py
 Build the bundle, see [README_yocto_40_build.md](README_yocto_40_build.md). Then on the PC:
 
 ```bash
-BUNDLE=yocto-workdir/build/deploy-ampliphy-rauc/images/phyboard-electra-am64xx-2/phytec-headless-bundle-phyboard-electra-am64xx-2.raucb
-
-ssh $BOARD sudo rauc status                  # before: booted from system0 or system1
-scp $BUNDLE $BOARD:update.raucb
-ssh $BOARD sudo rauc install /home/app/update.raucb
-ssh $BOARD rm update.raucb
-ssh $BOARD sudo reboot
+./tools/run_30_rauc_update.sh $BOARD    # default: app@am64xx.local
 ```
 
 RAUC writes the system which is not running, the reboot switches to it. Afterwards:
 
 ```bash
-ssh-keygen -R ${BOARD#*@}                    # the other system has its own ssh host key
 ssh $BOARD sudo rauc status                  # after: booted from the other system
 ```
 
@@ -150,5 +136,6 @@ ssh $BOARD sudo rauc status
 * Sign with our own certificate: the bundle is signed with the public development certificate of PHYTEC,
   so a stick with a bundle from anybody would be installed.
 * Set `RAUC_BUNDLE_VERSION`: with the default `r0`, older versions can be installed too.
+* Remove the fixed ssh host key, so every board generates its own: remove `SSH_HOST_ECDSA_KEY_FILE` from `local.conf`.
 * Close the login as `root` without password and change the password of `app`.
 * Indicate progress and result, for example using a LED, and restart automatically.

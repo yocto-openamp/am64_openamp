@@ -55,6 +55,36 @@ Repeat this after `build/conf/` was regenerated.
 The image stores the keys in `/etc/ssh/authorized_keys/app`, so login works even if `/home/app` is not mounted.
 Keys in `/home/app/.ssh/authorized_keys` are accepted too.
 
+### ssh fingerprint (host key)
+
+The image contains a fixed host key (`recipes-core/ssh-host-key/`), so the fingerprint stays the same after
+reflashing and RAUC updates. Without it, every new system generates its own key.
+
+Create the key once and keep it, a new key is a new fingerprint:
+
+```bash
+ssh-keygen -t ecdsa -N '' -C am64xx -f ~/.ssh/am64xx_ssh_host_ecdsa_key
+echo "SSH_HOST_ECDSA_KEY_FILE = \"$HOME/.ssh/am64xx_ssh_host_ecdsa_key\"" >> yocto-workdir/build/conf/local.conf
+```
+
+Repeat the second line after `build/conf/` was regenerated.
+
+* The private key is not in any repo, but it is in the images: whoever has an image can impersonate the board.
+* All boards with this image have the same fingerprint. For development only, not for delivery to customers.
+
+On the PC, once. `HostKeyAlias` makes ssh check the key independent of the IP address:
+
+```bash
+echo "am64xx $(cat ~/.ssh/am64xx_ssh_host_ecdsa_key.pub)" >> ~/.ssh/known_hosts
+cat >> ~/.ssh/config <<'EOT'
+
+# am64_openamp: add the IP addresses used by the board
+Host am64xx.local 192.168.1.225
+    HostKeyAlias am64xx
+    CheckHostIP no
+EOT
+```
+
 ## Build
 
 As in [README_yocto_40_build.md](README_yocto_40_build.md), but with the RAUC distro:

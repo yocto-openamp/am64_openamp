@@ -74,7 +74,7 @@ To be compared with the label of my board:
 |---|---|
 | X5 | power supply 12 V (kit: 12 V / 2 A) |
 | X20 | micro-USB, debug UART: Linux console and MCU domain |
-| X6 | Ethernet `ETH0`: `end0`, 192.168.3.11 and DHCP |
+| X6 | Ethernet `ETH0`: `end0`, DHCP only, `am64xx.local` |
 | X7 | industrial Ethernet 1: `end1`, 192.168.4.11 and DHCP |
 | X8 | industrial Ethernet 2: `end2`, 192.168.5.11 and DHCP |
 | X10 | mini PCIe |
