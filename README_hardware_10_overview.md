@@ -2,6 +2,18 @@
 
 PHYTEC PHYTC-3P-KIT-AM64: module phyCORE-AM64x (PCM-072) on carrier board phyBOARD-Electra (PBA-C-25).
 
+[quickstart](https://docs.phytec.com/projects/yocto-phycore-am64x/en/bsp-yocto-ampliphy-am64x-pd23.2.1/quickstart/index.html)
+
+[phycore-am64x-industrial-communication-kit](https://www.phytec.de/produkte/development-kits/phycore-am64x-industrial-communication-kit/)
+
+[schematics](downloads/phyCORE-AM64x/Carrier_Board/Hardware/Schematics/PBA-C-25-1566-2-009_release.pdf)
+
+[X28, pins](downloads/phyCORE-AM64x/Carrier_Board/Hardware/Component Placement/ComponentPlacement_PBA-C-25_1566.2_combined.pdf)
+
+[zephyr](https://docs.zephyrproject.org/latest/boards/phytec/phyboard_electra/doc/index.html)
+
+[pinmuxing](https://pinmux.phytec.com/)
+
 ## My board
 
 | Item | Value | Source |

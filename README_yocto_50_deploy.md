@@ -38,6 +38,8 @@ The script writes the installer (`.wic.xz`) and copies the RAUC image to `/root/
 
 ### Flash the eMMC (on the board)
 
+![](https://docs.phytec.com/projects/yocto-phycore-am64x/en/bsp-yocto-ampliphy-am64x-pd26.1.0/_images/pb-07225_quickstart_bootup.webp)
+
 Boot switches, change only with power off (`1` = ON, `S10` always ON):
 
 | Boot from | S3 (1-8) | S4 (1-8) |
