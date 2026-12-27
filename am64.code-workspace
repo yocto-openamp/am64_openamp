@@ -1,7 +1,12 @@
 {
 	"folders": [
 		{
-			"path": "."
+			"path": ".",
+			"name": "am64_openamp"
+		},
+		{
+			"path": "./yocto-workdir/sources/meta-productxy/",
+			"name": "productxy"
 		}
 	]
 }

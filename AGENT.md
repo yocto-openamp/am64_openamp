@@ -48,8 +48,12 @@ Phytec seems to be in favor of FreeRTOS.
 
 For the OpenAMP pingpong sample, there may be FreeRTOS, but Zephyr would be better.
 
-## Connections
+## Requirements
 
-UART: Linux Console
-UART: M7 Console
-
+* Hardcoded hostname `am64xx`, reachable as `am64xx.local` (mDNS). Only one board per network.
+* Hardcoded ssh host key: the fingerprint stays the same after reflashing and RAUC updates.
+  * Board: private key `~/.ssh/am64xx_ssh_host_ecdsa_key`, set by `SSH_HOST_ECDSA_KEY_FILE` in `local.conf`
+  * PC: public key `~/.ssh/am64xx_ssh_host_ecdsa_key.pub` in `~/.ssh/known_hosts`, so ssh never asks
+* Hardcoded `authorized_keys` for user `app`: ssh login without password.
+  Use `~/.ssh/id_rsa.pub`, set by `APP_AUTHORIZED_KEYS` in `local.conf`
+* Never commit private keys to a repo.
