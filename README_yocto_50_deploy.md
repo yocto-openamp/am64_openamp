@@ -82,6 +82,24 @@ rsync -av --delete my_app/ $BOARD:my_app/    # --delete: removes files on the bo
 ssh $BOARD python3 my_app/main.py
 ```
 
+### Additional tool on the fly: dnf
+
+Builds the recipe on the PC, serves the packages by a ssh tunnel and opens a shell on the board:
+
+```bash
+./tools/run_40_package_feed.sh strace
+```
+
+In this shell on the board. The feed is available until you `exit`:
+
+```bash
+sudo dnf --refresh install strace
+```
+
+* Only recipes of the Yocto layers are available: `bitbake-layers show-recipes` in the container.
+* The tool is lost with the next RAUC update. To keep it, add it to `IMAGE_INSTALL` in
+  `yocto-workdir/sources/meta-productxy/recipes-images/images/phytec-headless-image.bbappend`.
+
 ### Complete system: RAUC update
 
 Build the bundle, see [README_yocto_40_build.md](README_yocto_40_build.md). Then on the PC:
