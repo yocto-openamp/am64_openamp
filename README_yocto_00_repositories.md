@@ -21,8 +21,7 @@ The repos follow [torizon_openamp](https://github.com/yocto-openamp/torizon_open
   * The custom layer, checked out as `sources/meta-productxy`
   * Contains bitbake recipes and appends for openamp, rauc, etc.
 
-* https://github.com/yocto-openamp/am64_openamp_demo
-  (https://github.com/yocto-openamp/demo_openamp)
+* https://github.com/yocto-openamp/demo_openamp
   * Not created yet
   * A demo application consisting of
     * R5F/M4F Zephyr application
@@ -32,16 +31,21 @@ The repos follow [torizon_openamp](https://github.com/yocto-openamp/torizon_open
 ## How the repos fit together
 
 ```
-am64_openamp                        this repo, documentation
-└── yocto-workdir/                  created by: repo init -u .../am64_openamp_manifest
-    ├── .repo/manifests/            am64_openamp_manifest
-    ├── sources/
-    │   ├── oe-core, meta-ti, ...   PHYTEC BSP PD26.1.0, pinned by the manifest
-    │   ├── meta-phytec
-    │   ├── meta-ampliphy
-    │   └── meta-productxy          am64_openamp_productxy, pinned by the manifest
-    ├── tools/init                  copied from meta-phytec, creates build/conf/
-    └── build/
+am64
+  ├── am64_openamp                        https://github.com/yocto-openamp/am64_openamp
+  │   │                                   this repo, documentation
+  │   └── yocto-workdir/                  created by: repo init -u .../am64_openamp_manifest
+  │       ├── .repo/manifests/            am64_openamp_manifest
+  │       ├── sources/
+  │       │   ├── oe-core, meta-ti, ...   PHYTEC BSP PD26.1.0, pinned by the manifest
+  │       │   ├── meta-phytec
+  │       │   ├── meta-ampliphy
+  │       │   └── meta-productxy          https://github.com/yocto-openamp/am64_openamp_productxy
+  │       │                               pinned by the manifest
+  │       ├── tools/init                  copied from meta-phytec, creates build/conf/
+  │       └── build/
+  └── demo_openamp                        https://github.com/yocto-openamp/demo_openamp
+                                          Sample applications for A53 (python) and M7 (zephyr)
 ```
 
 See [README_yocto_20_prepare_build_environment.md](README_yocto_20_prepare_build_environment.md).

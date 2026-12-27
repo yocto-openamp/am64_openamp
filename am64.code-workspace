@@ -7,6 +7,10 @@
 		{
 			"path": "./yocto-workdir/sources/meta-productxy/",
 			"name": "productxy"
+		},
+		{
+			"path": "../demo_openamp/",
+			"name": "demo_openamp"
 		}
 	]
 }

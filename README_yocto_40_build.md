@@ -7,7 +7,7 @@ Preparation: [README_yocto_20_prepare_build_environment.md](README_yocto_20_prep
 Copy the key to allow login as `app` without password.
 
 ```bash
-cd ~/work_beampilot/am64-openamp
+cd ~/work_beampilot/am64/am64_openamp
 grep APP_AUTHORIZED_KEYS yocto-workdir/build/conf/local.conf || echo "APP_AUTHORIZED_KEYS = \"$(cat ~/.ssh/id_rsa.pub)\"" >> yocto-workdir/build/conf/local.conf
 ```
 
