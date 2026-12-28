@@ -84,5 +84,5 @@ creates bblayers.conf from the projects below, so meta-productxy is added automa
 	</project>
 
 	<!-- yocto-openamp -->
-	<project name="am64_openamp_productxy" path="sources/meta-productxy" remote="yocto-openamp" revision="1c3576bfe3fc4ba5f1267a72c6b9798b92e871ee" />
+	<project name="am64_openamp_productxy" path="sources/meta-productxy" remote="yocto-openamp" revision="d05faed2d5c971cd00c40fd82a6ba65e24f5ac2a" />
 </manifest>
